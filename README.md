@@ -95,9 +95,6 @@ I'm an aspiring **Full-Stack Developer** interested in building practical applic
 <img height="170" src="https://github-stats-extended.vercel.app/api?username=Amruths69&show_icons=true&theme=tokyonight&hide_border=true" alt="GitHub statistics" />
 
 <img height="170" src="https://github-stats-extended.vercel.app/api/top-langs/?username=Amruths69&layout=compact&langs_count=8&theme=tokyonight&hide_border=true" alt="Most-used programming languages" />
-
-<br/><br/>
-
 <img src="https://streak-stats.demolab.com/?user=Amruths69&theme=tokyonight&hide_border=true" alt="GitHub contribution streak" />
 
 </div>
