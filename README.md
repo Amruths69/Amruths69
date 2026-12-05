@@ -45,6 +45,21 @@ I'm an aspiring **Full-Stack Developer** interested in building practical applic
 
 ---
 
+
+## 🐍 Contribution Snake
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="dist/github-contribution-grid-snake-dark.svg" />
+  <img src="dist/github-contribution-grid-snake.svg" alt="GitHub contribution snake animation" width="100%" />
+</picture>
+
+</div>
+
+
+---
+
 ## 🛠️ Tech Stack
 
 <div align="center">
@@ -77,27 +92,17 @@ I'm an aspiring **Full-Stack Developer** interested in building practical applic
 
 <div align="center">
 
-<img height="170" src="https://github-readme-stats.vercel.app/api?username=Amruths69&show_icons=true&theme=tokyonight&hide_border=true" alt="GitHub statistics for Amruths69" />
-<img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Amruths69&layout=compact&langs_count=8&theme=tokyonight&hide_border=true" alt="Most-used programming languages for Amruths69" />
+<img height="170" src="https://github-stats-extended.vercel.app/api?username=Amruths69&show_icons=true&theme=tokyonight&hide_border=true" alt="GitHub statistics" />
+
+<img height="170" src="https://github-stats-extended.vercel.app/api/top-langs/?username=Amruths69&layout=compact&langs_count=8&theme=tokyonight&hide_border=true" alt="Most-used programming languages" />
 
 <br/><br/>
 
-<img src="https://streak-stats.demolab.com/?user=Amruths69&theme=tokyonight&hide_border=true" alt="GitHub contribution streak for Amruths69" />
+<img src="https://streak-stats.demolab.com/?user=Amruths69&theme=tokyonight&hide_border=true" alt="GitHub contribution streak" />
 
 </div>
 
----
 
-## 🐍 Contribution Snake
-
-<div align="center">
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="dist/github-contribution-grid-snake-dark.svg" />
-  <img src="dist/github-contribution-grid-snake.svg" alt="GitHub contribution snake animation" width="100%" />
-</picture>
-
-</div>
 
 ---
 
