@@ -1,0 +1,33 @@
+name: Update Amruth bot
+
+on:
+  push:
+    paths:
+      - "generate_bot.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate animated SVG
+        run: python generate_bot.py
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/amruth-bot.svg
+          git diff --staged --quiet || git commit -m "chore: update bot animation"
+          git push
