@@ -19,7 +19,7 @@
 
 ---
 <p align="center">
-  <img src="./assets/amruth-bot.svg" alt="Amruth bot bobbing its head" width="300"/>
+ <img src="./assets/amruth-bot.svg?v=2" alt="Amruth bot" width="300"/>
 </p>
 ---
 
