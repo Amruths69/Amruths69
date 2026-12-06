@@ -6,7 +6,7 @@ BOB_PX = 10               # how far the head moves up/down (unchanged)
 BOB_DURATION = 2          # seconds per head bob cycle (unchanged)
 TOTAL = 12                # seconds for one full loop of the whole animation
 EASE = "0.42 0 0.58 1"    # smooth ease-in-out used for every segment
-OUTPUT = Path("assets/aibi-bot.svg")
+OUTPUT = Path("assets/amruth-bot.svg")
 
 # Timeline in seconds inside the 12 second loop
 RAISE_START = 4.2         # arm starts rising
