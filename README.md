@@ -18,6 +18,10 @@
 </div>
 
 ---
+<p align="center">
+  <img src="./assets/amruth-bot.svg" alt="Amruth bot bobbing its head" width="300"/>
+</p>
+---
 
 ## 👨‍💻 About Me
 
