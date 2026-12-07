@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amruth | Portfolio</title>
+  <meta name="description" content="Amruth's portfolio: Python and Java full-stack developer.">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f7f8fb;
+      color: #1b1d24;
+      line-height: 1.6;
+    }
+
+    header, main, footer {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 1.5rem;
+    }
+
+    header h1 {
+      margin: 0.5rem 0 0;
+      font-size: 2rem;
+    }
+
+    .tagline {
+      color: #555b68;
+      margin-top: 0.25rem;
+    }
+
+    /* Robot container: responsive size, centred */
+    #amruth-bot-container {
+      width: min(300px, 80vw);
+      margin: 2rem auto;
+    }
+
+    #amruth-bot-container svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    section {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    section h2 {
+      margin-top: 0;
+      font-size: 1.3rem;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .skills li {
+      background: #eef1f7;
+      border-radius: 999px;
+      padding: 0.35rem 0.85rem;
+      font-size: 0.9rem;
+    }
+
+    a {
+      color: #1a73e8;
+    }
+
+    footer {
+      text-align: center;
+      color: #777d8a;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Amruth</h1>
+    <p class="tagline">Full-stack developer in the making, focused on Python and Java.</p>
+  </header>
+
+  <!-- The robot is loaded into this container by bot-eyes.js -->
+  <div id="amruth-bot-container" aria-label="Amruth robot companion"></div>
+
+  <main>
+    <section>
+      <h2>About me</h2>
+      <p>
+        I am a third-year Electronics and Communication Engineering student at
+        Kalaignar Karunanidhi Institute of Technology, Coimbatore. I am building
+        my skills as a full-stack developer with Python and Java.
+      </p>
+    </section>
+
+    <section>
+      <h2>Skills</h2>
+      <ul class="skills">
+        <li>Python</li>
+        <li>Java</li>
+        <li>HTML &amp; CSS</li>
+        <li>JavaScript</li>
+        <li>Data Structures &amp; Algorithms</li>
+        <li>Git &amp; GitHub</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Contact</h2>
+      <p>
+        GitHub: <a href="https://github.com/Amruths69">github.com/Amruths69</a>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Amruth. Built with a little help from a friendly robot.</p>
+  </footer>
+
+  <script src="assets/js/bot-eyes.js" defer></script>
+</body>
+</html>
