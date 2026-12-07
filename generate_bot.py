@@ -1,9 +1,9 @@
 from pathlib import Path
 
 WIDTH, HEIGHT = 300, 360
-NAME = ""                 # text on the body: "" = empty, "AIBI" = original branding
-BOB_PX = 10               # how far the head moves up/down (unchanged)
-BOB_DURATION = 2          # seconds per head bob cycle (unchanged)
+NAME = ""                 # text on the body: "" = empty
+BOB_PX = 10               # how far the head moves up/down
+BOB_DURATION = 2          # seconds per head bob cycle
 TOTAL = 12                # seconds for one full loop of the whole animation
 EASE = "0.42 0 0.58 1"    # smooth ease-in-out used for every segment
 OUTPUT = Path("assets/amruth-bot.svg")
@@ -12,8 +12,6 @@ OUTPUT = Path("assets/amruth-bot.svg")
 RAISE_START = 4.2         # arm starts rising
 WAVE_START = 4.8          # hand reaches up and starts waving
 ARM_DOWN = 6.2            # last wave finishes, arm starts returning
-BUBBLE_IN = 4.0           # "Hi!" bubble pops in
-BUBBLE_OUT = 7.2          # bubble shrinks away
 SMILE_IN = 8.0            # smile draws in
 SMILE_OUT = 9.4           # smile starts fading out
 BLINK_1 = 2.6             # first blink
@@ -79,16 +77,6 @@ HEAD_TILT = [
     (12, rot(0, 150, 120)),
 ]
 
-BUBBLE_SCALE = [
-    (0, "0"),
-    (BUBBLE_IN, "0"),
-    (4.3, "1.12"),
-    (4.5, "1"),
-    (BUBBLE_OUT, "1"),
-    (7.6, "0"),
-    (12, "0"),
-]
-
 EYE_SCALE = [
     (0, "1 1"),
     (BLINK_1, "1 1"),
@@ -124,15 +112,19 @@ SMILE_DRAW = [
 ]
 
 
-def eye(cx):
-    """One rounded green eye centered at (cx, 122). Scaling happens around its center."""
-    return f'''<g transform="translate({cx} 122)">
-        <g>
-          {animate_transform("scale", EYE_SCALE)}
-          <rect x="-7" y="-14" width="14" height="28" rx="7" fill="#6fe83a"/>
-          <circle cx="-2.5" cy="-7" r="2" fill="#ffffff" opacity="0.6"/>
-        </g>
-      </g>'''
+def eye(cx, side):
+    """One rounded green eye.
+    The outer 'eye-{side}-track' group has no animation, so website JavaScript
+    can move it (mouse-following) without conflicting with the SMIL blink/scale."""
+    return f'''<g id="eye-{side}-track" class="eye-track">
+          <g transform="translate({cx} 122)">
+            <g>
+              {animate_transform("scale", EYE_SCALE)}
+              <rect x="-7" y="-14" width="14" height="28" rx="7" fill="#6fe83a"/>
+              <circle cx="-2.5" cy="-7" r="2" fill="#ffffff" opacity="0.6"/>
+            </g>
+          </g>
+        </g>'''
 
 
 def build_svg() -> str:
@@ -140,20 +132,20 @@ def build_svg() -> str:
              f'font-size="14" font-weight="bold" fill="#aeb2bf" letter-spacing="2">{NAME}</text>'
              if NAME else "")
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {HEIGHT}" width="{WIDTH}" height="{HEIGHT}" role="img" aria-label="Animated robot companion">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {HEIGHT}" width="{WIDTH}" height="{HEIGHT}" role="img" aria-label="Animated robot companion" id="amruth-bot">
   <defs>
-    <linearGradient id="shell" x1="0" y1="0" x2="0" y2="1">
+    <linearGradient id="amruth-shell" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#ffffff"/>
       <stop offset="1" stop-color="#e4e7ee"/>
     </linearGradient>
-    <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1">
+    <linearGradient id="amruth-screen" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#2a2e38"/>
       <stop offset="1" stop-color="#101216"/>
     </linearGradient>
-    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+    <filter id="amruth-shadow" x="-20%" y="-20%" width="140%" height="140%">
       <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000" flood-opacity="0.15"/>
     </filter>
-    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+    <filter id="amruth-glow" x="-50%" y="-50%" width="200%" height="200%">
       <feGaussianBlur stdDeviation="2.5" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
@@ -172,8 +164,8 @@ def build_svg() -> str:
     {animate_transform("translate", FLOAT)}
 
     <!-- Body -->
-    <g filter="url(#shadow)">
-      <rect x="90" y="190" width="120" height="130" rx="34" fill="url(#shell)" stroke="#b8bcc8" stroke-width="3"/>
+    <g filter="url(#amruth-shadow)">
+      <rect x="90" y="190" width="120" height="130" rx="34" fill="url(#amruth-shell)" stroke="#b8bcc8" stroke-width="3"/>
     </g>
     <path d="M100 215 Q150 225 200 215" fill="none" stroke="#d6d9e2" stroke-width="3" stroke-linecap="round"/>
     <path d="M102 206 Q106 198 118 196" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.9"/>
@@ -187,7 +179,7 @@ def build_svg() -> str:
       <rect x="76" y="225" width="22" height="60" rx="11" fill="#e3e5ec" stroke="#b8bcc8" stroke-width="2"/>
     </g>
 
-    <!-- Right arm: rises from the shoulder and waves -->
+    <!-- Right arm: rises from the shoulder, waves, and returns to rest -->
     <g>
       {animate_transform("rotate", RIGHT_ARM)}
       <rect x="202" y="225" width="22" height="60" rx="11" fill="#e3e5ec" stroke="#b8bcc8" stroke-width="2"/>
@@ -206,40 +198,28 @@ def build_svg() -> str:
         {animate_transform("rotate", HEAD_TILT)}
 
         <!-- Head shell -->
-        <g filter="url(#shadow)">
-          <rect x="70" y="70" width="160" height="100" rx="28" fill="url(#shell)" stroke="#b8bcc8" stroke-width="3"/>
+        <g filter="url(#amruth-shadow)">
+          <rect x="70" y="70" width="160" height="100" rx="28" fill="url(#amruth-shell)" stroke="#b8bcc8" stroke-width="3"/>
         </g>
         <path d="M92 80 Q110 74 140 76" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
 
         <!-- Screen -->
-        <rect x="88" y="88" width="124" height="64" rx="18" fill="url(#screen)"/>
+        <rect x="88" y="88" width="124" height="64" rx="18" fill="url(#amruth-screen)"/>
         <rect x="88" y="88" width="124" height="64" rx="18" fill="none" stroke="#3a3f4b" stroke-width="1.5"/>
         <path d="M104 96 Q150 90 196 96" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.08"/>
 
-        <!-- Eyes: blink, excited and curious changes, soft green glow -->
-        <g filter="url(#glow)">
-          {eye(125)}
-          {eye(175)}
+        <!-- Eyes: blink, excited and curious changes, soft green glow, mouse-tracking ready -->
+        <g filter="url(#amruth-glow)">
+          {eye(125, "left")}
+          {eye(175, "right")}
         </g>
 
         <!-- Surprise smile: draws in, holds, fades out -->
         <path d="M136 142 Q150 152 164 142" fill="none" stroke="#6fe83a" stroke-width="4"
-          stroke-linecap="round" pathLength="100" stroke-dasharray="100 100" filter="url(#glow)">
+          stroke-linecap="round" pathLength="100" stroke-dasharray="100 100" filter="url(#amruth-glow)">
           {animate("stroke-dashoffset", SMILE_DRAW, spline=True)}
           {animate("opacity", SMILE_OPACITY, spline=True)}
         </path>
-      </g>
-    </g>
-
-    <!-- "Hi!" speech bubble, pops in beside the head -->
-    <g transform="translate(250 42)">
-      <g>
-        {animate_transform("scale", BUBBLE_SCALE)}
-        <g filter="url(#shadow)">
-          <ellipse rx="38" ry="21" fill="#ffffff"/>
-          <path d="M-14 16 L-22 31 L-3 20 Z" fill="#ffffff"/>
-        </g>
-        <text x="0" y="6" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#1b1d24">Hi!</text>
       </g>
     </g>
   </g>
